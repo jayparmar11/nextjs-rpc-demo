@@ -7,6 +7,9 @@
 //     httpLink({
 //       url: 'http://localhost:3000',
 //     }),
+// //     httpBatchLink({
+// //       url: 'http://localhost:3000',
+// //     }),
 //   ],
 // });
 

@@ -1,7 +1,6 @@
 import { z } from 'zod';
 import { router, publicProcedure } from '../init';
 
-// Mock Database
 let students = [
   { id: 1, name: 'One' },
   { id: 2, name: 'Two' },

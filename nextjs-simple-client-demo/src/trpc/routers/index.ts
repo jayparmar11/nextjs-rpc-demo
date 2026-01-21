@@ -1,10 +1,10 @@
 import { router } from '../init';
-import { studentRouter } from './student';
-import { authRouter } from './auth';
+// import { studentRouter } from './student';
+// import { authRouter } from './auth';
 
 export const appRouter = router({
-  auth: authRouter,      // Accessible via trpc.auth
-  student: studentRouter, // Accessible via trpc.student
+  // auth: authRouter,      
+  // student: studentRouter,
 });
 
 export type AppRouter = typeof appRouter;

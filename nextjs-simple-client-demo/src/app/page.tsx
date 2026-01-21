@@ -10,21 +10,21 @@ export default function CombinedPage() {
   // --- Auth Logic ---
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    const loggedInUser = await trpc.auth.login.mutate({ username: inputName });
-    setUser(loggedInUser);
-    setInputName('');
-    fetchStudents();
+    // const loggedInUser = await trpc.auth.login.mutate({ username: inputName });
+    // setUser(loggedInUser);
+    // setInputName('');
+    // fetchStudents();
   };
 
   // --- Student Logic ---
   const fetchStudents = async () => {
-    const data = await trpc.student.getStudents.query();
-    setStudents(data);
+    // const data = await trpc.student.getStudents.query();
+    // setStudents(data);
   };
 
   const addStudent = async () => {
-    await trpc.student.addStudent.mutate({ name: "New Student " + (students.length + 1) });
-    fetchStudents();
+    // await trpc.student.addStudent.mutate({ name: "New Student " + (students.length + 1) });
+    // fetchStudents();
   };
 
   // 1. Conditional View: Login
