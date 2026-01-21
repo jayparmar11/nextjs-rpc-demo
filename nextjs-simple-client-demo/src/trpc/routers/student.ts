@@ -3,8 +3,8 @@ import { router, publicProcedure } from '../init';
 
 // Mock Database
 let students = [
-  { id: 1, name: 'Alice Smith' },
-  { id: 2, name: 'Bob Johnson' },
+  { id: 1, name: 'One' },
+  { id: 2, name: 'Two' },
 ];
 
 export const studentRouter = router({
