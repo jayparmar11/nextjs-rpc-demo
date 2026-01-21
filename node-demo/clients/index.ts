@@ -1,21 +1,20 @@
-import { createTRPCClient, httpBatchLink } from '@trpc/client';
-import type { AppRouter } from '../server/index';
+// import { createTRPCClient, httpBatchLink, httpLink } from '@trpc/client';
+// import type { AppRouter } from '../server/index';
 
-const trpc = createTRPCClient<AppRouter>({
-  links: [
-    httpBatchLink({
-      url: 'http://localhost:3000',
-    }),
-  ],
-});
 
-(async function main() {
-  const createdUser = await trpc.userCreate.mutate({ name: 'user' });
-  console.log("createdUser", createdUser)
+// const trpc = createTRPCClient<AppRouter>({
+//   links: [
+//     httpLink({
+//       url: 'http://localhost:3000',
+//     }),
+//   ],
+// });
 
-  const user = await trpc.userById.query('1');
-  console.log("user", user)
 
-  const users = await trpc.userList.query()
-  console.log("users", users)
-})()
+// (async function main() {
+  // console.log("userCreate", await trpc.userCreate.mutate({ name: 'user' });)
+
+  // console.log("userList", await trpc.userList.query())
+
+  // console.log("userById", await trpc.userById.query('1'))
+// })()
