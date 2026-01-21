@@ -1,9 +1,6 @@
 import { createTRPCClient, httpBatchLink } from '@trpc/client';
-import type { AppRouter } from './server';
-//     👆 **type-only** import
+import type { AppRouter } from '../server/index';
 
-// Pass AppRouter as generic here. 👇 This lets the `trpc` object know
-// what procedures are available on the server and their input/output types.
 const trpc = createTRPCClient<AppRouter>({
   links: [
     httpBatchLink({
@@ -12,7 +9,13 @@ const trpc = createTRPCClient<AppRouter>({
   ],
 });
 
+(async function main() {
+  const createdUser = await trpc.userCreate.mutate({ name: 'user' });
+  console.log("createdUser", createdUser)
 
-const user = await trpc.userById.query('1');
+  const user = await trpc.userById.query('1');
+  console.log("user", user)
 
-const createdUser = await trpc.userCreate.mutate({ name: 'jay' });
+  const users = await trpc.userList.query()
+  console.log("users", users)
+})()
